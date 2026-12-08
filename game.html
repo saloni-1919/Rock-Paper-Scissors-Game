@@ -1,35 +1,199 @@
+
 <!DOCTYPE html>
 <html lang="en">
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Game</title>
+    <title>Rock Paper Scissors | Battle Arena</title>
     <link rel="stylesheet" href="styles.css">
-    <link rel="stylesheet" href="game.css"> 
+    <link rel="stylesheet" href="game.css">
+    <script src="game.js" defer></script>
 </head>
 <body>
-    
-    <div class="container">
-        <img src=".\assets\bg.png" alt="Background Image" class="background">
-        <div class="main-container">
-            <div class="score">0 - 0</div>
-           
-           <div class="game-content">
-             <div class="box" id="box1">
-                <div class="text">You</div>
-                <div class="button-container">
-                <img src="./assets/rock-logo.png" alt="rocklogo" class="button">
-                <img src="./assets/paper-logo.png" alt="paperlogo" class="button">
-                <img src="./assets/scissors-logo.png" alt="scissorslogo" class="button">
-                </div>
-              </div>
-             <img src="./assets/vs.png" alt="vs" class="vsimage">
-             <div class="box" id="box2">
-                <div class="text">Comp</div>
-             </div>
-            </div>
+
+    <header class="game-header">
+        <a href="index.html" class="back-link">← Home</a>
+
+        <div>
+            <span class="eyebrow">BATTLE ARENA</span>
+            <h1>Rock Paper Scissors</h1>
         </div>
-    </div>
-    <script src="game.js"></script>
+    </header>
+
+    <main class="game-layout">
+
+        <aside class="panel settings">
+            <h2>Match Settings</h2>
+
+            <label for="mode">Game Mode</label>
+            <select id="mode">
+                <option value="computer">Player vs Computer</option>
+                <option value="multiplayer">Player vs Player</option>
+            </select>
+
+            <div id="strategy-container">
+                <label for="strategy">Computer Strategy</label>
+                <select id="strategy">
+                    <option value="random">Random</option>
+                    <option value="adaptive">Adaptive</option>
+                </select>
+            </div>
+
+            <label for="format">Match Format</label>
+            <select id="format">
+                <option value="3">Best of 3</option>
+                <option value="5" selected>Best of 5</option>
+                <option value="7">Best of 7</option>
+            </select>
+
+            <div class="rules">
+                <h3>Game Rules</h3>
+                <p>Rock beats scissors.</p>
+                <p>Paper beats rock.</p>
+                <p>Scissors beats paper.</p>
+                <p>Draws do not count toward the match target.</p>
+            </div>
+
+            <div class="rules">
+                <h3>Keyboard Controls</h3>
+                <p><kbd>1</kbd> Rock</p>
+                <p><kbd>2</kbd> Paper</p>
+                <p><kbd>3</kbd> Scissors</p>
+            </div>
+
+            <button id="restart" class="secondary-button">
+                Restart Match
+            </button>
+        </aside>
+
+        <section class="panel arena">
+
+            <div class="match-label" id="match-label">
+                FIRST TO 3 WINS
+            </div>
+
+            <div class="scoreboard">
+                <div>
+                    <span>Player 1</span>
+                    <strong id="player-score">0</strong>
+                </div>
+
+                <img src="assets/vs.png" alt="Versus">
+
+                <div>
+                    <span id="opponent-label">Computer</span>
+                    <strong id="opponent-score">0</strong>
+                </div>
+            </div>
+
+            <div class="round-counter" id="round-counter">
+                Round 1
+            </div>
+
+            <div class="battle">
+                <div class="fighter">
+                    <span>Player 1</span>
+
+                    <div class="hand" id="player-hand">
+                        <span>?</span>
+                    </div>
+                </div>
+
+                <span class="battle-divider">VS</span>
+
+                <div class="fighter">
+                    <span id="fighter-opponent">Computer</span>
+
+                    <div class="hand" id="opponent-hand">
+                        <span>?</span>
+                    </div>
+                </div>
+            </div>
+
+            <div id="result" role="status" aria-live="polite">
+                Choose your move
+            </div>
+
+            <div class="choices">
+
+                <button class="choice" data-choice="rock">
+                    <img src="assets/rock-logo.png" alt="">
+                    <strong>Rock</strong>
+                    <small>1</small>
+                </button>
+
+                <button class="choice" data-choice="paper">
+                    <img src="assets/paper-logo.png" alt="">
+                    <strong>Paper</strong>
+                    <small>2</small>
+                </button>
+
+                <button class="choice" data-choice="scissors">
+                    <img src="assets/scissors-logo.png" alt="">
+                    <strong>Scissors</strong>
+                    <small>3</small>
+                </button>
+
+            </div>
+
+            <button id="next-round" class="primary-button" hidden>
+                Next Round
+            </button>
+
+        </section>
+
+        <aside class="panel statistics">
+            <h2>Match Statistics</h2>
+            <p class="muted" id="stats-mode">Computer · Random</p>
+
+            <div class="stats-grid">
+
+                <div class="stat">
+                    <span>Wins / P1</span>
+                    <strong id="wins">0</strong>
+                </div>
+
+                <div class="stat">
+                    <span>Losses / P2</span>
+                    <strong id="losses">0</strong>
+                </div>
+
+                <div class="stat">
+                    <span>Drawn rounds</span>
+                    <strong id="draws">0</strong>
+                </div>
+
+                <div class="stat">
+                    <span>P1 Win Rate</span>
+                    <strong id="win-rate">0%</strong>
+                </div>
+
+                <div class="stat">
+                    <span>Win Streak</span>
+                    <strong id="streak">0</strong>
+                </div>
+
+                <div class="stat">
+                    <span>Best Streak</span>
+                    <strong id="best-streak">0</strong>
+                </div>
+
+            </div>
+
+            <h3 class="history-heading">Recent Matches</h3>
+
+            <div id="history"></div>
+
+            <button id="clear-stats" class="secondary-button">
+                Clear Statistics
+            </button>
+
+        </aside>
+    </main>
+
+    <footer>
+        Developed by <strong>Saloni Nathani</strong>
+    </footer>
+
 </body>
 </html>
